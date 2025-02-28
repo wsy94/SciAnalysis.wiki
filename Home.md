@@ -5,15 +5,15 @@
 <p>SciAnalysis is a Python-based framework for batch processing of X-ray scattering data and other image-based scientific analyses. Developed primarily by Kevin G. Yager and maintained by the Center for Functional Nanomaterials at Brookhaven National Laboratory, SciAnalysis provides tools for automated data reduction, calibration, and visualization.</p>
 <h2>Table of Contents</h2>
 <ul>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#installation">Installation</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#codebase-structure">Codebase Structure</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#core-functions-and-classes">Core Functions and Classes</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#basic-usage-with-examples">Basic Usage with Examples</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#advanced-customization">Advanced Customization</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#troubleshooting">Troubleshooting</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#contributing">Contributing</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#license">License</a></li>
-<li><a href="https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#contact">Contact</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#codebase-structure">Codebase Structure</a></li>
+<li><a href="#core-functions-and-classes">Core Functions and Classes</a></li>
+<li><a href="#basic-usage-with-examples">Basic Usage with Examples</a></li>
+<li><a href="#advanced-customization">Advanced Customization</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#contributing">Contributing</a></li>
+<li><a href="#license">License</a></li>
+<li><a href="#contact">Contact</a></li>
 </ul>
 <hr>
 <h2>Installation</h2>
@@ -129,9 +129,11 @@ FileNotFoundError: No such file or directory | Check the path of input files.
 </html># SciAnalysis Wiki
 
 ## Overview
+
 SciAnalysis is a Python-based framework for batch processing of X-ray scattering data and other image-based scientific analyses. Developed primarily by Kevin G. Yager and maintained by the Center for Functional Nanomaterials at Brookhaven National Laboratory, SciAnalysis provides tools for automated data reduction, calibration, and visualization.
 
 ## Table of Contents
+
 - [[Installation](https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#installation)](#installation)
 - [[Codebase Structure](https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#codebase-structure)](#codebase-structure)
 - [[Core Functions and Classes](https://chatgpt.com/g/g-67b88a7cbd9c81919e3141a64d11cf5f-scianalysis-agent/c/67c1e4ad-0088-8011-bfe0-82707e6c515d#core-functions-and-classes)](#core-functions-and-classes)
@@ -147,11 +149,13 @@ SciAnalysis is a Python-based framework for batch processing of X-ray scattering
 ## Installation
 
 ### Requirements
+
 - Python 3.7+
 - Git
 - Required Python packages: `numpy`, `matplotlib`, `scipy`, `h5py`, `lmfit`
 
 ### Steps
+
 1. Install Python from [[python.org](https://www.python.org/downloads/)](https://www.python.org/downloads/).
 2. Install Git from [[gitforwindows.org](https://gitforwindows.org/)](https://gitforwindows.org/).
 3. Clone the repository:
@@ -172,6 +176,7 @@ SciAnalysis is a Python-based framework for batch processing of X-ray scattering
 ---
 
 ## Codebase Structure
+
 ```
 SciAnalysis/
 ├── Base.py            # Core utilities
@@ -190,14 +195,18 @@ SciAnalysis/
 ## Core Functions and Classes
 
 ### Data Handling
+
 #### `Data2DScattering`
+
 ```python
 from SciAnalysis.XSAnalysis.Data import Data2DScattering
 image_data = Data2DScattering('sample.tiff')
 ```
 
 ### Calibration
+
 #### `Calibration`
+
 ```python
 from SciAnalysis.XSAnalysis.Tools import Calibration
 calib = Calibration(wavelength_A=0.770088)
@@ -205,7 +214,9 @@ calib.set_beam_position(391, 549)
 ```
 
 ### Protocols
+
 #### `ProcessorXS`
+
 ```python
 from SciAnalysis.XSAnalysis import Protocols
 process = Protocols.ProcessorXS(load_args={'calibration': calib}, run_args={'verbosity': 3})
@@ -216,6 +227,7 @@ process = Protocols.ProcessorXS(load_args={'calibration': calib}, run_args={'ver
 ## Basic Usage with Examples
 
 ### Load Data
+
 ```python
 from SciAnalysis.XSAnalysis.Data import Data2DScattering
 image_data = Data2DScattering('sample.tiff')
@@ -223,6 +235,7 @@ image_data.plot(show=True)
 ```
 
 ### Perform Calibration
+
 ```python
 from SciAnalysis.XSAnalysis.Tools import Calibration
 calib = Calibration(wavelength_A=0.770088)
@@ -230,6 +243,7 @@ calib.set_beam_position(391, 549)
 ```
 
 ### Run a Protocol
+
 ```python
 from SciAnalysis.XSAnalysis import Protocols
 process = Protocols.ProcessorXS(load_args={'calibration': calib}, run_args={'verbosity': 3})
@@ -242,6 +256,7 @@ process.run([image_data], [Protocols.circular_average()], output_dir='output/')
 ## Advanced Customization
 
 ### Create Custom Pipelines
+
 ```python
 from SciAnalysis.XSAnalysis import Protocols
 class MyCustomProtocol(Protocols.circular_average_q2I):
@@ -254,14 +269,15 @@ class MyCustomProtocol(Protocols.circular_average_q2I):
 
 ## Troubleshooting
 
-| Error | Solution |
-|--------|------------|
+| Error                                                | Solution                                   |
+| ---------------------------------------------------- | ------------------------------------------ |
 | `ModuleNotFoundError: No module named 'SciAnalysis'` | Ensure SciAnalysis is installed correctly. |
-| `FileNotFoundError: No such file or directory` | Check the path of input files. |
+| `FileNotFoundError: No such file or directory`       | Check the path of input files.             |
 
 ---
 
 ## Contributing
+
 - Fork the repository on GitHub.
 - Make changes and submit a pull request.
 - Follow PEP8 style guidelines.
@@ -269,14 +285,17 @@ class MyCustomProtocol(Protocols.circular_average_q2I):
 ---
 
 ## License
+
 SciAnalysis is open-source and licensed under Brookhaven Science Associates License.
 
 ---
 
 ## Contact
+
 For issues, contact the maintainers via [[GitHub Issues](https://github.com/CFN-SoftBio/SciAnalysis/issues)](https://github.com/CFN-SoftBio/SciAnalysis/issues).
 
 ---
 
 ## Disclaimer
+
 This Wiki page was generated by GPT models. While efforts have been made to ensure accuracy, ChatGPT can make mistakes. Please verify important information and refer to official SciAnalysis documentation or consult experts for critical use cases.
